@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+<div class="col-md-7">
+<div class="form-card card p-4">
+    <h3 class="mb-1 fw-bold">🏨 Hotel Registration</h3>
+    <p class="text-muted mb-4">Join FoodBridge and start donating surplus food today.</p>
+    <form method="POST">
+        <div class="mb-3">
+            <label class="form-label">Hotel Name *</label>
+            <input type="text" name="name" class="form-control" placeholder="e.g. Grand Palace Hotel" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Address *</label>
+            <input type="text" name="address" class="form-control" placeholder="Street address" required>
+        </div>
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label class="form-label">City *</label>
+                <input type="text" name="city" class="form-control" placeholder="City" required>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Phone *</label>
+                <input type="tel" name="phone" class="form-control" placeholder="+91 XXXXXXXXXX" required>
+            </div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Email *</label>
+            <input type="email" name="email" class="form-control" placeholder="hotel@email.com" required>
+        </div>
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Latitude <span class="text-muted">(optional)</span></label>
+                <input type="number" step="any" name="latitude" class="form-control" placeholder="e.g. 13.6288">
+            </div>
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Longitude <span class="text-muted">(optional)</span></label>
+                <input type="number" step="any" name="longitude" class="form-control" placeholder="e.g. 79.4192">
+            </div>
+        </div>
+        <div class="alert alert-info py-2 small"><i class="bi bi-info-circle"></i> Latitude & Longitude help us find the nearest receivers for your food. You can find these on Google Maps.</div>
+        <button type="submit" class="btn btn-success w-100 mt-2">Register Hotel</button>
+    </form>
+    <p class="text-center mt-3 text-muted">Already registered? <a href="/hotel/login">Login here</a></p>
+</div>
+</div>
+</div>
+{% endblock %}

@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h3 class="fw-bold mb-0">🏨 {{ session.hotel_name }}</h3>
+        <p class="text-muted mb-0">Hotel Portal — Post your surplus food</p>
+    </div>
+    <a href="/hotel/logout" class="btn btn-outline-danger btn-sm">Logout</a>
+</div>
+
+<div class="row">
+<!-- POST FOOD FORM -->
+<div class="col-md-5 mb-4">
+<div class="form-card card p-4">
+    <h5 class="fw-bold mb-3">➕ Post Leftover Food</h5>
+    <form method="POST">
+        <div class="mb-3">
+            <label class="form-label">Food Name *</label>
+            <input type="text" name="food_name" class="form-control" placeholder="e.g. Biryani, Roti, Dal Rice" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Food Type *</label>
+            <select name="food_type" class="form-select" required>
+                <option value="">Select type</option>
+                <option value="Veg">🥦 Vegetarian</option>
+                <option value="Non-Veg">🍗 Non-Vegetarian</option>
+                <option value="Vegan">🌱 Vegan</option>
+                <option value="Snacks">🍿 Snacks</option>
+                <option value="Sweets">🍮 Sweets / Desserts</option>
+                <option value="Beverages">🥤 Beverages</option>
+                <option value="Mixed">🍱 Mixed</option>
+            </select>
+        </div>
+        <div class="row">
+            <div class="col-6 mb-3">
+                <label class="form-label">Quantity (kg) *</label>
+                <input type="number" step="0.1" name="quantity_kg" class="form-control" placeholder="e.g. 5.5" required>
+            </div>
+            <div class="col-6 mb-3">
+                <label class="form-label">Serves (people) *</label>
+                <input type="number" name="serves_people" class="form-control" placeholder="e.g. 20" required>
+            </div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Description</label>
+            <textarea name="description" class="form-control" rows="2" placeholder="Any extra details..."></textarea>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Expires At *</label>
+            <input type="datetime-local" name="expires_at" class="form-control" required>
+        </div>
+        <button type="submit" class="btn btn-success w-100">Post Food Listing</button>
+    </form>
+</div>
+</div>
+
+<!-- MY LISTINGS -->
+<div class="col-md-7">
+<h5 class="fw-bold mb-3">📋 My Food Listings</h5>
+{% if listings %}
+    {% for l in listings %}
+    <div class="listing-card card mb-3 p-3">
+        <div class="d-flex justify-content-between align-items-start">
+            <div>
+                <h6 class="fw-bold mb-1">{{ l.food_name }}</h6>
+                <span class="badge-type me-2">{{ l.food_type }}</span>
+                <small class="text-muted">{{ l.quantity_kg }} kg &bull; Serves {{ l.serves_people }} people</small>
+            </div>
+            <span class="badge {% if l.status == 'available' %}bg-success{% elif l.status == 'claimed' %}bg-primary{% else %}bg-secondary{% endif %}">
+                {{ l.status.upper() }}
+            </span>
+        </div>
+        {% if l.description %}
+        <p class="text-muted small mt-2 mb-1">{{ l.description }}</p>
+        {% endif %}
+        <small class="text-muted"><i class="bi bi-clock"></i> Expires: {{ l.expires_at }} &nbsp;|&nbsp; Listed: {{ l.listed_at[:16] }}</small>
+    </div>
+    {% endfor %}
+{% else %}
+    <div class="empty-state text-center py-5">
+        <div style="font-size:3rem;">🍽️</div>
+        <p class="text-muted mt-2">No listings yet. Post your first food listing!</p>
+    </div>
+{% endif %}
+</div>
+</div>
+{% endblock %}

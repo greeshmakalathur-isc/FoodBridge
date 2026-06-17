@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h3 class="fw-bold mb-0">🤝 {{ session.receiver_name }}</h3>
+        <p class="text-muted mb-0">{{ session.receiver_type }} Portal — Claim available food</p>
+    </div>
+    <a href="/receiver/logout" class="btn btn-outline-danger btn-sm">Logout</a>
+</div>
+
+<!-- AVAILABLE FOOD -->
+<h5 class="fw-bold mb-3">🍛 Available Food Right Now</h5>
+{% if listings %}
+<div class="row g-3 mb-5">
+    {% for l in listings %}
+    <div class="col-md-6">
+    <div class="listing-card card p-3 h-100">
+        <div class="d-flex justify-content-between align-items-start mb-2">
+            <h6 class="fw-bold mb-0">{{ l.food_name }}</h6>
+            <span class="badge bg-success">AVAILABLE</span>
+        </div>
+        <p class="text-muted small mb-2">
+            <i class="bi bi-building"></i> <strong>{{ l.hotel_name }}</strong> &bull; {{ l.city }}<br>
+            <i class="bi bi-geo-alt"></i> {{ l.address }}<br>
+            <i class="bi bi-telephone"></i> {{ l.hotel_phone }}
+        </p>
+        <div class="d-flex flex-wrap gap-2 mb-2">
+            <span class="badge-type">{{ l.food_type }}</span>
+            <span class="badge bg-light text-dark">{{ l.quantity_kg }} kg</span>
+            <span class="badge bg-light text-dark">Serves {{ l.serves_people }}</span>
+        </div>
+        <small class="text-danger"><i class="bi bi-alarm"></i> Expires: {{ l.expires_at }}</small>
+        <form method="POST" action="/receiver/claim/{{ l.id }}" class="mt-3">
+            <button type="submit" class="btn btn-success btn-sm w-100"
+                onclick="return confirm('Claim {{ l.food_name }} from {{ l.hotel_name }}?')">
+                <i class="bi bi-check-circle"></i> Claim This Food
+            </button>
+        </form>
+    </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty-state text-center py-5 mb-5">
+    <div style="font-size:3rem;">🍽️</div>
+    <p class="text-muted mt-2">No food available right now. Check back soon!</p>
+</div>
+{% endif %}
+
+<!-- MY CLAIMS -->
+<h5 class="fw-bold mb-3">📦 My Claimed Food History</h5>
+{% if my_claims %}
+<div class="table-responsive">
+<table class="table table-hover">
+    <thead>
+        <tr>
+            <th>Food</th><th>From Hotel</th><th>Qty</th><th>Serves</th><th>Claimed At</th><th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for c in my_claims %}
+    <tr>
+        <td><strong>{{ c.food_name }}</strong><br><small class="text-muted">{{ c.food_type }}</small></td>
+        <td>{{ c.hotel_name }}<br><small class="text-muted">{{ c.hotel_address }}</small></td>
+        <td>{{ c.quantity_kg }} kg</td>
+        <td>{{ c.serves_people }}</td>
+        <td><small>{{ c.claimed_at[:16] }}</small></td>
+        <td><span class="badge bg-primary">{{ c.delivery_status.upper() }}</span></td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+</div>
+{% else %}
+<div class="empty-state text-center py-4">
+    <p class="text-muted">No claims yet. Start claiming food above!</p>
+</div>
+{% endif %}
+{% endblock %}

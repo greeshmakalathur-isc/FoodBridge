@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- HERO -->
+<div class="hero-section text-center py-5 mb-5">
+    <div class="hero-content">
+        <h1 class="display-4 fw-bold">🍱 FoodBridge</h1>
+        <p class="lead mb-4">Connecting hotel surplus food with NGOs, old age homes, and shelters.<br>Because no meal should go to waste when someone is hungry.</p>
+        <a href="/hotel/register" class="btn btn-success btn-lg me-3"><i class="bi bi-building-add"></i> I'm a Hotel</a>
+        <a href="/receiver/register" class="btn btn-outline-light btn-lg"><i class="bi bi-people-fill"></i> I'm an NGO / Shelter</a>
+    </div>
+</div>
+
+<!-- LIVE STATS -->
+<div class="row text-center mb-5 g-4">
+    <div class="col-md-3">
+        <div class="stat-card card h-100 p-4">
+            <div class="stat-icon">🍛</div>
+            <h2 class="stat-number">{{ stats.total_food_kg }} kg</h2>
+            <p class="stat-label">Food Rescued</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card card h-100 p-4">
+            <div class="stat-icon">👥</div>
+            <h2 class="stat-number">{{ stats.total_people_fed }}</h2>
+            <p class="stat-label">People Fed</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card card h-100 p-4">
+            <div class="stat-icon">🏨</div>
+            <h2 class="stat-number">{{ stats.total_hotels }}</h2>
+            <p class="stat-label">Hotels Registered</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card card h-100 p-4">
+            <div class="stat-icon">🤝</div>
+            <h2 class="stat-number">{{ stats.total_receivers }}</h2>
+            <p class="stat-label">NGOs & Shelters</p>
+        </div>
+    </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<div class="mb-5">
+    <h2 class="text-center fw-bold mb-4">How It Works</h2>
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="how-card card p-4 text-center h-100">
+                <div class="step-number">1</div>
+                <h5 class="mt-3">Hotel Posts Leftovers</h5>
+                <p class="text-muted">Hotels log their surplus food — quantity, type, and expiry time — in under 2 minutes.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="how-card card p-4 text-center h-100">
+                <div class="step-number">2</div>
+                <h5 class="mt-3">System Matches & Notifies</h5>
+                <p class="text-muted">FoodBridge finds the nearest NGOs and shelters and sends them instant email alerts.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="how-card card p-4 text-center h-100">
+                <div class="step-number">3</div>
+                <h5 class="mt-3">Receiver Claims Food</h5>
+                <p class="text-muted">NGOs log in and claim food. The hotel gets notified and coordinates pickup.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-section text-center py-5 mb-4 rounded-3">
+    <h3 class="fw-bold mb-3">Ready to make a difference?</h3>
+    <a href="/hotel/register" class="btn btn-success btn-lg me-3">Register as Hotel</a>
+    <a href="/receiver/register" class="btn btn-primary btn-lg">Register as NGO / Shelter</a>
+</div>
+
+{% endblock %}
