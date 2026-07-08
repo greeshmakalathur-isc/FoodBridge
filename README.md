@@ -4,6 +4,11 @@
 
 ![Python](https://img.shields.io/badge/Python-3.10+-blue) ![Flask](https://img.shields.io/badge/Flask-2.x-green) ![SQLite](https://img.shields.io/badge/Database-SQLite-orange) ![License](https://img.shields.io/badge/License-MIT-yellow)
 
+
+## 🌐 Live Demo
+
+https://foodbridge-9wdk.onrender.com/
+
 ## 🌟 What It Does
 
 FoodBridge is a web application that:
